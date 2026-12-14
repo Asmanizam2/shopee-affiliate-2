@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ms" data-resolution="portrait"
+  data-composition-variables='[{"id":"brand","type":"color","label":"Warna utama","default":"#EE4D2D"},{"id":"accent","type":"color","label":"Warna aksen","default":"#FFD400"}]'>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="assets/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+      body { font-family: "Montserrat", sans-serif; --brand: #EE4D2D; --accent: #FFD400; }
+      #cam { position: absolute; inset: 0; transform-origin: 50% 55%; }
+      #scrim { position: absolute; left: 0; top: 0; width: 1080px; height: 900px; z-index: 2;
+        background: linear-gradient(to bottom, rgba(0,0,0,.62) 0%, rgba(0,0,0,.38) 55%, rgba(0,0,0,0) 100%); }
+      #flash { position: absolute; inset: 0; background: #fff; opacity: 0; z-index: 9; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="13.68" data-width="1080" data-height="1920">
+      <div id="cam">
+        <video id="a-roll" class="clip" src="assets/mutoon_trimmed.mp4" playsinline data-has-audio="true" data-volume="0.75"
+          data-start="0" data-duration="13.68" data-track-index="0"
+          style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"></video>
+      </div>
+      <div id="scrim"></div>
+      <div id="flash"></div>
+
+      <div id="hook" data-composition-id="hook" data-composition-src="compositions/hook.html"
+        data-start="0" data-duration="3.6" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:5"></div>
+      <div id="features" data-composition-id="features" data-composition-src="compositions/features.html"
+        data-start="3.6" data-duration="5.08" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:5"></div>
+      <div id="payoff" data-composition-id="payoff" data-composition-src="compositions/payoff.html"
+        data-start="8.68" data-duration="2.92" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:5"></div>
+      <div id="cta" data-composition-id="cta" data-composition-src="compositions/cta.html"
+        data-start="11.6" data-duration="2.08" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:5"></div>
+
+      <!-- Sound effects: one lane; each first transient lands one frame after its picture -->
+      <audio id="sfx-hit"   class="clip" src="assets/sfx/impact-bass-1.mp3" data-start="0"    data-duration="1.6"  data-volume="0.9" data-track-index="3"></audio>
+      <audio id="sfx-wh1"   class="clip" src="assets/sfx/whoosh.mp3"        data-start="1.08" data-duration="0.5"  data-volume="0.8" data-track-index="4"></audio>
+      <audio id="sfx-wh2"   class="clip" src="assets/sfx/whoosh-short.mp3"  data-start="3.57" data-duration="0.5"  data-volume="0.8" data-track-index="3"></audio>
+      <audio id="sfx-pop1"  class="clip" src="assets/sfx/pop.mp3" data-media-start="0.08" data-start="4.03" data-duration="0.6" data-volume="0.9" data-track-index="4"></audio>
+      <audio id="sfx-pop2"  class="clip" src="assets/sfx/pop.mp3" data-media-start="0.08" data-start="5.33" data-duration="0.6" data-volume="0.9" data-track-index="3"></audio>
+      <audio id="sfx-pop3"  class="clip" src="assets/sfx/pop.mp3" data-media-start="0.08" data-start="6.63" data-duration="0.6" data-volume="0.9" data-track-index="3"></audio>
+      <audio id="sfx-wh3"   class="clip" src="assets/sfx/whoosh.mp3"        data-start="8.65" data-duration="0.5"  data-volume="0.8" data-track-index="3"></audio>
+      <audio id="sfx-spark" class="clip" src="assets/sfx/sparkle.mp3"       data-start="8.93" data-duration="1.5"  data-volume="0.7" data-track-index="4"></audio>
+      <audio id="sfx-wh4"   class="clip" src="assets/sfx/whoosh-short.mp3"  data-start="11.57" data-duration="0.5" data-volume="0.8" data-track-index="3"></audio>
+      <audio id="sfx-ping"  class="clip" src="assets/sfx/ping.mp3" data-media-start="0.29" data-start="11.63" data-duration="1.0" data-volume="0.85" data-track-index="4"></audio>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      // Camera: slow push on the hook, snap punch-ins on each cut
+      tl.set("#cam", { scale: 1.0 }, 0);
+      tl.to("#cam", { scale: 1.1, duration: 3.55, ease: "none" }, 0);
+      tl.set("#cam", { scale: 1.14 }, 3.6);
+      tl.to("#cam", { scale: 1.02, duration: 0.5, ease: "power3.out" }, 3.6);
+      tl.to("#cam", { scale: 1.07, duration: 4.5, ease: "none" }, 4.1);
+      tl.set("#cam", { scale: 1.18 }, 8.68);
+      tl.to("#cam", { scale: 1.06, duration: 0.5, ease: "power3.out" }, 8.68);
+      tl.set("#cam", { scale: 1.0 }, 11.6);
+      tl.to("#cam", { scale: 1.1, duration: 2.0, ease: "power1.inOut" }, 11.6);
+      // White flash on the payoff cut
+      tl.set("#flash", { opacity: 0.7 }, 8.68);
+      tl.to("#flash", { opacity: 0, duration: 0.3, ease: "power2.out" }, 8.68);
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

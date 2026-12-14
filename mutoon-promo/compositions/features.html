@@ -1,0 +1,30 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #ft-title { position: absolute; left: 150px; width: 700px; top: 420px; text-align: center; }
+    #ft-title span { display: inline-block; background: rgba(17,17,17,.88); color: #fff; font-weight: 900;
+      font-size: 50px; padding: 12px 28px; border-radius: 16px; }
+    .chip { position: absolute; left: 140px; width: 720px; height: 88px; display: flex; align-items: center; gap: 22px;
+      background: rgba(255,255,255,.96); border-radius: 60px; padding: 0 34px; box-shadow: 0 10px 30px rgba(0,0,0,.35); }
+    .chip i { flex: 0 0 56px; height: 56px; border-radius: 50%; background: var(--brand, #EE4D2D); position: relative; }
+    .chip i::after { content: ""; position: absolute; left: 19px; top: 9px; width: 14px; height: 28px;
+      border: solid #fff; border-width: 0 8px 8px 0; transform: rotate(45deg); }
+    .chip b { font-weight: 900; font-size: 40px; color: #111; letter-spacing: -0.5px; }
+    #ft-1 { top: 520px; } #ft-2 { top: 624px; } #ft-3 { top: 728px; }
+  </style>
+  <div id="root" data-composition-id="features" data-width="1080" data-height="1920">
+    <div id="ft-title"><span>Kenapa mommy suka?</span></div>
+    <div id="ft-1" class="chip"><i></i><b>Tapak getah tak licin</b></div>
+    <div id="ft-2" class="chip"><i></i><b>Velcro, senang pakai</b></div>
+    <div id="ft-3" class="chip"><i></i><b>Ringan &amp; selesa</b></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#ft-title", { opacity: 0, y: -30 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out" }, 0.05);
+    ["#ft-1", "#ft-2", "#ft-3"].forEach((id, i) => {
+      tl.fromTo(id, { opacity: 0, scale: 0.6, x: -80 }, { opacity: 1, scale: 1, x: 0, duration: 0.32, ease: "back.out(2)" }, 0.4 + i * 1.3);
+    });
+    tl.to(["#ft-title", ".chip"], { opacity: 0, duration: 0.22, ease: "power2.in" }, 4.8);
+    window.__timelines["features"] = tl;
+  </script>
+</template>

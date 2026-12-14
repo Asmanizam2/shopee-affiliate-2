@@ -1,0 +1,22 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #po-big { position: absolute; left: 140px; width: 720px; top: 420px; text-align: center; color: #fff;
+      font-family: "Archivo Black", sans-serif; font-size: 112px; line-height: 0.98; letter-spacing: -2px;
+      text-shadow: 0 8px 30px rgba(0,0,0,.55); }
+    #po-big em { font-style: normal; color: var(--accent, #FFD400); }
+    #po-sub { position: absolute; left: 140px; width: 720px; top: 660px; text-align: center; color: #fff;
+      font-weight: 700; font-size: 46px; line-height: 1.2; text-shadow: 0 4px 18px rgba(0,0,0,.6); }
+  </style>
+  <div id="root" data-composition-id="payoff" data-width="1080" data-height="1920">
+    <div id="po-big">COMEL<br><em>+ SELESA</em></div>
+    <div id="po-sub">Untuk langkah pertama<br>si kecil</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#po-big", { opacity: 0, scale: 1.6 }, { opacity: 1, scale: 1, duration: 0.3, ease: "power4.out" }, 0.22);
+    tl.fromTo("#po-sub", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out" }, 0.8);
+    tl.to(["#po-big", "#po-sub"], { opacity: 0, duration: 0.22, ease: "power2.in" }, 2.66);
+    window.__timelines["payoff"] = tl;
+  </script>
+</template>
