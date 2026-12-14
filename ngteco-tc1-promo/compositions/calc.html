@@ -1,0 +1,31 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #cl-h { position: absolute; left: 120px; width: 840px; top: 320px; text-align: center; color: #fff; font-weight: 900; font-size: 66px; line-height: 1.05; }
+    #cl-h em { font-style: normal; color: var(--cyan, #3FD0FF); }
+    #cl-img { position: absolute; left: 190px; top: 500px; width: 700px; height: 543px; border-radius: 36px; object-fit: cover;
+      box-shadow: 0 24px 60px rgba(0,0,0,.5); border: 6px solid #fff; }
+    .tick { position: absolute; left: 170px; width: 740px; height: 66px; display: flex; align-items: center; gap: 20px;
+      color: #fff; font-weight: 800; font-size: 38px; }
+    .tick i { flex: 0 0 54px; height: 54px; border-radius: 50%; background: #22C55E; position: relative; }
+    .tick i::after { content: ""; position: absolute; left: 18px; top: 8px; width: 13px; height: 26px; border: solid #fff; border-width: 0 7px 7px 0; transform: rotate(45deg); }
+    #cl-t1 { top: 1060px; } #cl-t2 { top: 1130px; } #cl-t3 { top: 1200px; }
+  </style>
+  <div id="root" data-composition-id="calc" data-width="1080" data-height="1920">
+    <div id="cl-h">Jam kerja &amp; OT<br><em>dikira automatik</em></div>
+    <img id="cl-img" src="assets/img/dashboard.jpg" alt="Papan pemuka laporan kehadiran" />
+    <div id="cl-t1" class="tick"><i></i>Kiraan jam kerja auto</div>
+    <div id="cl-t2" class="tick"><i></i>Rekod rehat &amp; overtime</div>
+    <div id="cl-t3" class="tick"><i></i>Laporan dihantar berjadual</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#cl-img", { opacity: 0, y: 120 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out" }, 0.0);
+    tl.fromTo("#cl-h", { opacity: 0, y: -30 }, { opacity: 1, y: 0, duration: 0.25, ease: "power3.out" }, 0.15);
+    [["#cl-t1", 0.75], ["#cl-t2", 1.23], ["#cl-t3", 1.72]].forEach(([id, t]) => {
+      tl.fromTo(id, { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: 0.22, ease: "power3.out" }, t);
+    });
+    tl.to(["#cl-h", "#cl-img", ".tick"], { opacity: 0, y: -40, duration: 0.18, ease: "power2.in" }, 2.71);
+    window.__timelines["calc"] = tl;
+  </script>
+</template>

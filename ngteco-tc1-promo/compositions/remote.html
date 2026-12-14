@@ -1,0 +1,28 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #rm-h { position: absolute; left: 120px; width: 840px; top: 320px; text-align: center; color: #fff; font-weight: 900; font-size: 66px; line-height: 1.05; }
+    #rm-h em { font-style: normal; color: var(--cyan, #3FD0FF); }
+    #rm-img { position: absolute; left: 110px; top: 500px; width: 860px; height: 624px; border-radius: 36px; object-fit: cover;
+      box-shadow: 0 24px 60px rgba(0,0,0,.5); border: 6px solid #fff; }
+    .chip { position: absolute; top: 1150px; height: 86px; border-radius: 44px; display: flex; align-items: center; padding: 0 30px;
+      font-weight: 800; font-size: 38px; color: #fff; }
+    #rm-c1 { left: 130px; background: #22A06B; } #rm-c2 { left: 560px; background: #7B5CFF; }
+  </style>
+  <div id="root" data-composition-id="remote" data-width="1080" data-height="1920">
+    <div id="rm-h">Semak kehadiran dari<br><em>telefon, di mana-mana</em></div>
+    <img id="rm-img" src="assets/img/remote.jpg" alt="Semak kehadiran melalui telefon" />
+    <div id="rm-c1" class="chip">Laporan live</div>
+    <div id="rm-c2" class="chip">Emel automatik</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#rm-img", { opacity: 0, x: 200 }, { opacity: 1, x: 0, duration: 0.3, ease: "power3.out" }, 0.0);
+    tl.fromTo("#rm-h", { opacity: 0, y: -30 }, { opacity: 1, y: 0, duration: 0.25, ease: "power3.out" }, 0.15);
+    tl.to("#rm-img", { scale: 1.05, duration: 2.4, ease: "none" }, 0.3);
+    tl.fromTo("#rm-c1", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.25, ease: "back.out(2.4)" }, 0.75);
+    tl.fromTo("#rm-c2", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.25, ease: "back.out(2.4)" }, 1.24);
+    tl.to(["#rm-h", "#rm-img", ".chip"], { opacity: 0, x: -80, duration: 0.18, ease: "power2.in" }, 2.7);
+    window.__timelines["remote"] = tl;
+  </script>
+</template>
