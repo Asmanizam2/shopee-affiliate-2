@@ -1,0 +1,33 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #ft-head { position: absolute; left: 120px; width: 840px; top: 320px; text-align: center; color: #3B2A33;
+      font-weight: 900; font-size: 56px; line-height: 1.1; opacity: 0; }
+    #ft-head em { font-style: normal; color: var(--pink, #D63A78); }
+    .pt { position: absolute; left: 150px; width: 780px; top: 1100px; display: flex; align-items: center; gap: 24px;
+      background: #fff; border-radius: 30px; padding: 22px 30px; box-shadow: 0 12px 0 var(--mint, #7FE0C3); opacity: 0; }
+    .pt .n { flex: 0 0 80px; height: 80px; border-radius: 50%; background: var(--mint, #7FE0C3); color: #3B2A33;
+      font-weight: 900; font-size: 44px; display: flex; align-items: center; justify-content: center; }
+    #pt3 { top: 500px; }
+    .pt b { display: block; font-weight: 900; font-size: 46px; color: #3B2A33; line-height: 1.05; }
+    .pt small { display: block; font-weight: 600; font-size: 31px; color: #6E5563; margin-top: 6px; }
+  </style>
+  <div id="root" data-composition-id="feats" data-width="1080" data-height="1920">
+    <div id="ft-head">Kasut first walker<br><em>Mutoon</em></div>
+    <div id="pt1" class="pt"><div class="n">1</div><div><b>Kain jaring (mesh)</b><small>ada ruang udara di sisi</small></div></div>
+    <div id="pt2" class="pt"><div class="n">2</div><div><b>Strap velcro</b><small>sarung &amp; tanggal sekejap je</small></div></div>
+    <div id="pt3" class="pt"><div class="n">3</div><div><b>Hujung kasut bertutup</b><small>jari kaki terlindung</small></div></div>
+    <div id="pt4" class="pt"><div class="n">4</div><div><b>2 warna comel</b><small>pink &amp; beige</small></div></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#ft-head", { opacity: 0, y: -30 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out", immediateRender: false }, 0.1);
+    // seconds local to this scene (scene starts at 2.6 s)
+    [["#pt1", 2.4, 1.9], ["#pt2", 4.5, 1.9], ["#pt3", 6.6, 1.9], ["#pt4", 8.7, 1.25]].forEach(([id, t, hold]) => {
+      tl.fromTo(id, { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.3, ease: "back.out(1.8)", immediateRender: false }, t);
+      tl.to(id, { opacity: 0, y: -30, duration: 0.2, ease: "power2.in" }, t + hold - 0.2);
+    });
+    tl.to("#ft-head", { opacity: 0, duration: 0.2, ease: "power2.in" }, 9.78);
+    window.__timelines["feats"] = tl;
+  </script>
+</template>

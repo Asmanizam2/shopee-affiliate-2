@@ -1,78 +1,75 @@
-<!DOCTYPE html>
-<html lang="ms" data-resolution="portrait" data-composition-variables="[{&quot;id&quot;:&quot;pink&quot;,&quot;type&quot;:&quot;color&quot;,&quot;label&quot;:&quot;Warna utama&quot;,&quot;default&quot;:&quot;#FF7EB0&quot;},{&quot;id&quot;:&quot;mint&quot;,&quot;type&quot;:&quot;color&quot;,&quot;label&quot;:&quot;Warna kedua&quot;,&quot;default&quot;:&quot;#7FE0C3&quot;}]">
+<!doctype html>
+<html lang="ms" data-resolution="portrait"
+  data-composition-variables='[{"id":"pink","type":"color","label":"Warna utama","default":"#D63A78"},{"id":"mint","type":"color","label":"Warna kedua","default":"#7FE0C3"}]'>
   <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=1080, height=1920">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
     <script src="assets/gsap.min.js"></script>
     <style>
       * { margin: 0; padding: 0; box-sizing: border-box; }
-      html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #FFF4F8; }
-      body { font-family: "Poppins", sans-serif; --pink: #FF7EB0; --mint: #7FE0C3; }
-      #cam { position: absolute; inset: 0; transform-origin: 50% 60%; }
-      #cam video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-      #band { position: absolute; left: 0; top: 0; width: 1080px; height: 560px; z-index: 3;
-        background: linear-gradient(to bottom, #FFF4F8 0%, #FFF4F8 86%, rgba(255,244,248,0) 100%); }
-      #band-name { position: absolute; left: 0; width: 1080px; top: 400px; text-align: center; color: #3B2A33;
-        font-weight: 800; font-size: 40px; letter-spacing: 6px; }
-      #band-name i { font-style: normal; color: #C2386F; }
-      #frame { position: absolute; inset: 0; z-index: 4; border: 18px solid #FFF4F8; border-radius: 0; }
-      #wipe { position: absolute; inset: 0; z-index: 7; background: var(--pink); }
+      html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; }
+      body { font-family: "Poppins", sans-serif; --pink: #D63A78; --mint: #7FE0C3; }
+      #bg { position: absolute; inset: 0; background: radial-gradient(circle at 50% 45%, #FFE3EE 0%, #FFF4F8 55%, #FBE7F0 100%); }
+      #blob1 { position: absolute; left: -160px; top: 1180px; width: 620px; height: 620px; border-radius: 50%; background: var(--mint); opacity: .35; }
+      #blob2 { position: absolute; left: 700px; top: 120px; width: 520px; height: 520px; border-radius: 50%; background: #FFB3CF; opacity: .45; }
+      #card { position: absolute; left: 110px; top: 470px; width: 860px; height: 860px; border-radius: 56px; overflow: hidden;
+        background: #EAF1F8; box-shadow: 0 30px 70px rgba(59,42,51,.25); z-index: 2; }
+      #photo { position: absolute; left: 0; top: 0; width: 860px; height: 860px; }
     </style>
   </head>
   <body>
-    <div data-hf-id="hf-96qy" id="root" data-composition-id="main" data-start="0" data-duration="13.8" data-width="1080" data-height="1920">
-      <div data-hf-id="hf-ftaq" id="cam">
-        <video data-color-grading="{&quot;preset&quot;:&quot;warm-daylight&quot;,&quot;intensity&quot;:0.7,&quot;adjust&quot;:{&quot;exposure&quot;:0.06,&quot;contrast&quot;:0.07,&quot;highlights&quot;:-0.06,&quot;shadows&quot;:0.08,&quot;whites&quot;:0,&quot;blacks&quot;:0,&quot;temperature&quot;:0.18,&quot;tint&quot;:0,&quot;vibrance&quot;:0,&quot;saturation&quot;:0.08},&quot;details&quot;:{&quot;vignette&quot;:0,&quot;vignetteMidpoint&quot;:0.5,&quot;vignetteRoundness&quot;:0,&quot;vignetteFeather&quot;:0.65,&quot;grain&quot;:0,&quot;grainSize&quot;:0.25,&quot;grainRoughness&quot;:0.5},&quot;effects&quot;:{&quot;blur&quot;:0,&quot;pixelate&quot;:0,&quot;chromaBleed&quot;:0,&quot;tapeDamage&quot;:0,&quot;tapeTracking&quot;:0,&quot;tapeNoise&quot;:1,&quot;tapeSpeed&quot;:0.5,&quot;filmArtifacts&quot;:0,&quot;halftone&quot;:0,&quot;halftoneSize&quot;:0,&quot;twoInkPrint&quot;:0,&quot;twoInkPrintSize&quot;:0,&quot;ascii&quot;:0,&quot;asciiSize&quot;:0.06578947368421052,&quot;asciiInvert&quot;:0,&quot;asciiStyle&quot;:0,&quot;asciiColor&quot;:1,&quot;asciiRotation&quot;:0,&quot;dither&quot;:0,&quot;ditherSize&quot;:0,&quot;bloom&quot;:0,&quot;bloomRadius&quot;:8,&quot;monoScreen&quot;:0,&quot;monoScreenSize&quot;:0,&quot;monoScreenAngle&quot;:0,&quot;monoScreenSpread&quot;:0,&quot;monoScreenShape&quot;:0,&quot;monoScreenInvert&quot;:0,&quot;scanlines&quot;:0,&quot;scanlineCount&quot;:0,&quot;scanlineSoftness&quot;:0,&quot;chromaticAberration&quot;:0,&quot;chromaticAngle&quot;:0,&quot;crtCurvature&quot;:0,&quot;digitalGlitch&quot;:0,&quot;digitalGlitchColorSplit&quot;:0,&quot;digitalGlitchLineTear&quot;:0,&quot;digitalGlitchPixelate&quot;:0,&quot;digitalGlitchBlockAmount&quot;:0,&quot;digitalGlitchBlockDisplacement&quot;:0,&quot;digitalGlitchBlockOpacity&quot;:0,&quot;digitalGlitchSpeed&quot;:0,&quot;engraving&quot;:0,&quot;engravingSpacing&quot;:0.4117647058823529,&quot;engravingMinThickness&quot;:0.2,&quot;engravingMaxThickness&quot;:0.4571428571428572,&quot;engravingAngle&quot;:0.25,&quot;engravingContrast&quot;:0.4666666666666667,&quot;engravingSharpness&quot;:0.59,&quot;engravingWave&quot;:0.2,&quot;engravingWaveFrequency&quot;:0.2222222222222222,&quot;crosshatch&quot;:0,&quot;crosshatchSpacing&quot;:0.28,&quot;crosshatchThickness&quot;:0.25,&quot;crosshatchAngle&quot;:0.25,&quot;crosshatchContrast&quot;:0.3333333333333333,&quot;crosshatchEdges&quot;:0.5,&quot;crosshatchLineWeight&quot;:0,&quot;crosshatchWave&quot;:0.33,&quot;crosshatchWaveFrequency&quot;:0.2222222222222222,&quot;kuwahara&quot;:0,&quot;kuwaharaRadius&quot;:0.14285714285714285,&quot;kuwaharaSharpness&quot;:0.3125,&quot;kuwaharaSaturation&quot;:0.5},&quot;lut&quot;:null,&quot;colorSpace&quot;:&quot;rec709&quot;}" data-hf-id="hf-kymn" id="s1" class="clip" src="assets/source.mp4" muted playsinline data-media-start="12.2" data-start="0" data-duration="1.8" data-track-index="0"></video>
-        <video data-color-grading="{&quot;preset&quot;:&quot;warm-daylight&quot;,&quot;intensity&quot;:0.7,&quot;adjust&quot;:{&quot;exposure&quot;:0.06,&quot;contrast&quot;:0.07,&quot;highlights&quot;:-0.06,&quot;shadows&quot;:0.08,&quot;whites&quot;:0,&quot;blacks&quot;:0,&quot;temperature&quot;:0.18,&quot;tint&quot;:0,&quot;vibrance&quot;:0,&quot;saturation&quot;:0.08},&quot;details&quot;:{&quot;vignette&quot;:0,&quot;vignetteMidpoint&quot;:0.5,&quot;vignetteRoundness&quot;:0,&quot;vignetteFeather&quot;:0.65,&quot;grain&quot;:0,&quot;grainSize&quot;:0.25,&quot;grainRoughness&quot;:0.5},&quot;effects&quot;:{&quot;blur&quot;:0,&quot;pixelate&quot;:0,&quot;chromaBleed&quot;:0,&quot;tapeDamage&quot;:0,&quot;tapeTracking&quot;:0,&quot;tapeNoise&quot;:1,&quot;tapeSpeed&quot;:0.5,&quot;filmArtifacts&quot;:0,&quot;halftone&quot;:0,&quot;halftoneSize&quot;:0,&quot;twoInkPrint&quot;:0,&quot;twoInkPrintSize&quot;:0,&quot;ascii&quot;:0,&quot;asciiSize&quot;:0.06578947368421052,&quot;asciiInvert&quot;:0,&quot;asciiStyle&quot;:0,&quot;asciiColor&quot;:1,&quot;asciiRotation&quot;:0,&quot;dither&quot;:0,&quot;ditherSize&quot;:0,&quot;bloom&quot;:0,&quot;bloomRadius&quot;:8,&quot;monoScreen&quot;:0,&quot;monoScreenSize&quot;:0,&quot;monoScreenAngle&quot;:0,&quot;monoScreenSpread&quot;:0,&quot;monoScreenShape&quot;:0,&quot;monoScreenInvert&quot;:0,&quot;scanlines&quot;:0,&quot;scanlineCount&quot;:0,&quot;scanlineSoftness&quot;:0,&quot;chromaticAberration&quot;:0,&quot;chromaticAngle&quot;:0,&quot;crtCurvature&quot;:0,&quot;digitalGlitch&quot;:0,&quot;digitalGlitchColorSplit&quot;:0,&quot;digitalGlitchLineTear&quot;:0,&quot;digitalGlitchPixelate&quot;:0,&quot;digitalGlitchBlockAmount&quot;:0,&quot;digitalGlitchBlockDisplacement&quot;:0,&quot;digitalGlitchBlockOpacity&quot;:0,&quot;digitalGlitchSpeed&quot;:0,&quot;engraving&quot;:0,&quot;engravingSpacing&quot;:0.4117647058823529,&quot;engravingMinThickness&quot;:0.2,&quot;engravingMaxThickness&quot;:0.4571428571428572,&quot;engravingAngle&quot;:0.25,&quot;engravingContrast&quot;:0.4666666666666667,&quot;engravingSharpness&quot;:0.59,&quot;engravingWave&quot;:0.2,&quot;engravingWaveFrequency&quot;:0.2222222222222222,&quot;crosshatch&quot;:0,&quot;crosshatchSpacing&quot;:0.28,&quot;crosshatchThickness&quot;:0.25,&quot;crosshatchAngle&quot;:0.25,&quot;crosshatchContrast&quot;:0.3333333333333333,&quot;crosshatchEdges&quot;:0.5,&quot;crosshatchLineWeight&quot;:0,&quot;crosshatchWave&quot;:0.33,&quot;crosshatchWaveFrequency&quot;:0.2222222222222222,&quot;kuwahara&quot;:0,&quot;kuwaharaRadius&quot;:0.14285714285714285,&quot;kuwaharaSharpness&quot;:0.3125,&quot;kuwaharaSaturation&quot;:0.5},&quot;lut&quot;:null,&quot;colorSpace&quot;:&quot;rec709&quot;}" data-hf-id="hf-hqmp" id="s2" class="clip" src="assets/source.mp4" muted playsinline data-media-start="8.0" data-start="1.8" data-duration="2.6" data-track-index="0"></video>
-        <video data-color-grading="{&quot;preset&quot;:&quot;warm-daylight&quot;,&quot;intensity&quot;:0.7,&quot;adjust&quot;:{&quot;exposure&quot;:0.06,&quot;contrast&quot;:0.07,&quot;highlights&quot;:-0.06,&quot;shadows&quot;:0.08,&quot;whites&quot;:0,&quot;blacks&quot;:0,&quot;temperature&quot;:0.18,&quot;tint&quot;:0,&quot;vibrance&quot;:0,&quot;saturation&quot;:0.08},&quot;details&quot;:{&quot;vignette&quot;:0,&quot;vignetteMidpoint&quot;:0.5,&quot;vignetteRoundness&quot;:0,&quot;vignetteFeather&quot;:0.65,&quot;grain&quot;:0,&quot;grainSize&quot;:0.25,&quot;grainRoughness&quot;:0.5},&quot;effects&quot;:{&quot;blur&quot;:0,&quot;pixelate&quot;:0,&quot;chromaBleed&quot;:0,&quot;tapeDamage&quot;:0,&quot;tapeTracking&quot;:0,&quot;tapeNoise&quot;:1,&quot;tapeSpeed&quot;:0.5,&quot;filmArtifacts&quot;:0,&quot;halftone&quot;:0,&quot;halftoneSize&quot;:0,&quot;twoInkPrint&quot;:0,&quot;twoInkPrintSize&quot;:0,&quot;ascii&quot;:0,&quot;asciiSize&quot;:0.06578947368421052,&quot;asciiInvert&quot;:0,&quot;asciiStyle&quot;:0,&quot;asciiColor&quot;:1,&quot;asciiRotation&quot;:0,&quot;dither&quot;:0,&quot;ditherSize&quot;:0,&quot;bloom&quot;:0,&quot;bloomRadius&quot;:8,&quot;monoScreen&quot;:0,&quot;monoScreenSize&quot;:0,&quot;monoScreenAngle&quot;:0,&quot;monoScreenSpread&quot;:0,&quot;monoScreenShape&quot;:0,&quot;monoScreenInvert&quot;:0,&quot;scanlines&quot;:0,&quot;scanlineCount&quot;:0,&quot;scanlineSoftness&quot;:0,&quot;chromaticAberration&quot;:0,&quot;chromaticAngle&quot;:0,&quot;crtCurvature&quot;:0,&quot;digitalGlitch&quot;:0,&quot;digitalGlitchColorSplit&quot;:0,&quot;digitalGlitchLineTear&quot;:0,&quot;digitalGlitchPixelate&quot;:0,&quot;digitalGlitchBlockAmount&quot;:0,&quot;digitalGlitchBlockDisplacement&quot;:0,&quot;digitalGlitchBlockOpacity&quot;:0,&quot;digitalGlitchSpeed&quot;:0,&quot;engraving&quot;:0,&quot;engravingSpacing&quot;:0.4117647058823529,&quot;engravingMinThickness&quot;:0.2,&quot;engravingMaxThickness&quot;:0.4571428571428572,&quot;engravingAngle&quot;:0.25,&quot;engravingContrast&quot;:0.4666666666666667,&quot;engravingSharpness&quot;:0.59,&quot;engravingWave&quot;:0.2,&quot;engravingWaveFrequency&quot;:0.2222222222222222,&quot;crosshatch&quot;:0,&quot;crosshatchSpacing&quot;:0.28,&quot;crosshatchThickness&quot;:0.25,&quot;crosshatchAngle&quot;:0.25,&quot;crosshatchContrast&quot;:0.3333333333333333,&quot;crosshatchEdges&quot;:0.5,&quot;crosshatchLineWeight&quot;:0,&quot;crosshatchWave&quot;:0.33,&quot;crosshatchWaveFrequency&quot;:0.2222222222222222,&quot;kuwahara&quot;:0,&quot;kuwaharaRadius&quot;:0.14285714285714285,&quot;kuwaharaSharpness&quot;:0.3125,&quot;kuwaharaSaturation&quot;:0.5},&quot;lut&quot;:null,&quot;colorSpace&quot;:&quot;rec709&quot;}" data-hf-id="hf-s8ri" id="s3" class="clip" src="assets/source.mp4" muted playsinline data-media-start="1.0" data-start="4.4" data-duration="2.6" data-track-index="0"></video>
-        <video data-color-grading="{&quot;preset&quot;:&quot;warm-daylight&quot;,&quot;intensity&quot;:0.7,&quot;adjust&quot;:{&quot;exposure&quot;:0.06,&quot;contrast&quot;:0.07,&quot;highlights&quot;:-0.06,&quot;shadows&quot;:0.08,&quot;whites&quot;:0,&quot;blacks&quot;:0,&quot;temperature&quot;:0.18,&quot;tint&quot;:0,&quot;vibrance&quot;:0,&quot;saturation&quot;:0.08},&quot;details&quot;:{&quot;vignette&quot;:0,&quot;vignetteMidpoint&quot;:0.5,&quot;vignetteRoundness&quot;:0,&quot;vignetteFeather&quot;:0.65,&quot;grain&quot;:0,&quot;grainSize&quot;:0.25,&quot;grainRoughness&quot;:0.5},&quot;effects&quot;:{&quot;blur&quot;:0,&quot;pixelate&quot;:0,&quot;chromaBleed&quot;:0,&quot;tapeDamage&quot;:0,&quot;tapeTracking&quot;:0,&quot;tapeNoise&quot;:1,&quot;tapeSpeed&quot;:0.5,&quot;filmArtifacts&quot;:0,&quot;halftone&quot;:0,&quot;halftoneSize&quot;:0,&quot;twoInkPrint&quot;:0,&quot;twoInkPrintSize&quot;:0,&quot;ascii&quot;:0,&quot;asciiSize&quot;:0.06578947368421052,&quot;asciiInvert&quot;:0,&quot;asciiStyle&quot;:0,&quot;asciiColor&quot;:1,&quot;asciiRotation&quot;:0,&quot;dither&quot;:0,&quot;ditherSize&quot;:0,&quot;bloom&quot;:0,&quot;bloomRadius&quot;:8,&quot;monoScreen&quot;:0,&quot;monoScreenSize&quot;:0,&quot;monoScreenAngle&quot;:0,&quot;monoScreenSpread&quot;:0,&quot;monoScreenShape&quot;:0,&quot;monoScreenInvert&quot;:0,&quot;scanlines&quot;:0,&quot;scanlineCount&quot;:0,&quot;scanlineSoftness&quot;:0,&quot;chromaticAberration&quot;:0,&quot;chromaticAngle&quot;:0,&quot;crtCurvature&quot;:0,&quot;digitalGlitch&quot;:0,&quot;digitalGlitchColorSplit&quot;:0,&quot;digitalGlitchLineTear&quot;:0,&quot;digitalGlitchPixelate&quot;:0,&quot;digitalGlitchBlockAmount&quot;:0,&quot;digitalGlitchBlockDisplacement&quot;:0,&quot;digitalGlitchBlockOpacity&quot;:0,&quot;digitalGlitchSpeed&quot;:0,&quot;engraving&quot;:0,&quot;engravingSpacing&quot;:0.4117647058823529,&quot;engravingMinThickness&quot;:0.2,&quot;engravingMaxThickness&quot;:0.4571428571428572,&quot;engravingAngle&quot;:0.25,&quot;engravingContrast&quot;:0.4666666666666667,&quot;engravingSharpness&quot;:0.59,&quot;engravingWave&quot;:0.2,&quot;engravingWaveFrequency&quot;:0.2222222222222222,&quot;crosshatch&quot;:0,&quot;crosshatchSpacing&quot;:0.28,&quot;crosshatchThickness&quot;:0.25,&quot;crosshatchAngle&quot;:0.25,&quot;crosshatchContrast&quot;:0.3333333333333333,&quot;crosshatchEdges&quot;:0.5,&quot;crosshatchLineWeight&quot;:0,&quot;crosshatchWave&quot;:0.33,&quot;crosshatchWaveFrequency&quot;:0.2222222222222222,&quot;kuwahara&quot;:0,&quot;kuwaharaRadius&quot;:0.14285714285714285,&quot;kuwaharaSharpness&quot;:0.3125,&quot;kuwaharaSaturation&quot;:0.5},&quot;lut&quot;:null,&quot;colorSpace&quot;:&quot;rec709&quot;}" data-hf-id="hf-rp3p" id="s4" class="clip" src="assets/source.mp4" muted playsinline data-media-start="10.6" data-start="7.0" data-duration="1.48" data-track-index="0"></video>
-        <video data-color-grading="{&quot;preset&quot;:&quot;warm-daylight&quot;,&quot;intensity&quot;:0.7,&quot;adjust&quot;:{&quot;exposure&quot;:0.06,&quot;contrast&quot;:0.07,&quot;highlights&quot;:-0.06,&quot;shadows&quot;:0.08,&quot;whites&quot;:0,&quot;blacks&quot;:0,&quot;temperature&quot;:0.18,&quot;tint&quot;:0,&quot;vibrance&quot;:0,&quot;saturation&quot;:0.08},&quot;details&quot;:{&quot;vignette&quot;:0,&quot;vignetteMidpoint&quot;:0.5,&quot;vignetteRoundness&quot;:0,&quot;vignetteFeather&quot;:0.65,&quot;grain&quot;:0,&quot;grainSize&quot;:0.25,&quot;grainRoughness&quot;:0.5},&quot;effects&quot;:{&quot;blur&quot;:0,&quot;pixelate&quot;:0,&quot;chromaBleed&quot;:0,&quot;tapeDamage&quot;:0,&quot;tapeTracking&quot;:0,&quot;tapeNoise&quot;:1,&quot;tapeSpeed&quot;:0.5,&quot;filmArtifacts&quot;:0,&quot;halftone&quot;:0,&quot;halftoneSize&quot;:0,&quot;twoInkPrint&quot;:0,&quot;twoInkPrintSize&quot;:0,&quot;ascii&quot;:0,&quot;asciiSize&quot;:0.06578947368421052,&quot;asciiInvert&quot;:0,&quot;asciiStyle&quot;:0,&quot;asciiColor&quot;:1,&quot;asciiRotation&quot;:0,&quot;dither&quot;:0,&quot;ditherSize&quot;:0,&quot;bloom&quot;:0,&quot;bloomRadius&quot;:8,&quot;monoScreen&quot;:0,&quot;monoScreenSize&quot;:0,&quot;monoScreenAngle&quot;:0,&quot;monoScreenSpread&quot;:0,&quot;monoScreenShape&quot;:0,&quot;monoScreenInvert&quot;:0,&quot;scanlines&quot;:0,&quot;scanlineCount&quot;:0,&quot;scanlineSoftness&quot;:0,&quot;chromaticAberration&quot;:0,&quot;chromaticAngle&quot;:0,&quot;crtCurvature&quot;:0,&quot;digitalGlitch&quot;:0,&quot;digitalGlitchColorSplit&quot;:0,&quot;digitalGlitchLineTear&quot;:0,&quot;digitalGlitchPixelate&quot;:0,&quot;digitalGlitchBlockAmount&quot;:0,&quot;digitalGlitchBlockDisplacement&quot;:0,&quot;digitalGlitchBlockOpacity&quot;:0,&quot;digitalGlitchSpeed&quot;:0,&quot;engraving&quot;:0,&quot;engravingSpacing&quot;:0.4117647058823529,&quot;engravingMinThickness&quot;:0.2,&quot;engravingMaxThickness&quot;:0.4571428571428572,&quot;engravingAngle&quot;:0.25,&quot;engravingContrast&quot;:0.4666666666666667,&quot;engravingSharpness&quot;:0.59,&quot;engravingWave&quot;:0.2,&quot;engravingWaveFrequency&quot;:0.2222222222222222,&quot;crosshatch&quot;:0,&quot;crosshatchSpacing&quot;:0.28,&quot;crosshatchThickness&quot;:0.25,&quot;crosshatchAngle&quot;:0.25,&quot;crosshatchContrast&quot;:0.3333333333333333,&quot;crosshatchEdges&quot;:0.5,&quot;crosshatchLineWeight&quot;:0,&quot;crosshatchWave&quot;:0.33,&quot;crosshatchWaveFrequency&quot;:0.2222222222222222,&quot;kuwahara&quot;:0,&quot;kuwaharaRadius&quot;:0.14285714285714285,&quot;kuwaharaSharpness&quot;:0.3125,&quot;kuwaharaSaturation&quot;:0.5},&quot;lut&quot;:null,&quot;colorSpace&quot;:&quot;rec709&quot;}" data-hf-id="hf-8qyv" id="s5" class="clip" src="assets/source.mp4" muted playsinline data-media-start="15.2" data-start="8.48" data-duration="2.8" data-track-index="0"></video>
-      </div>
-      <div data-hf-id="hf-36fc" id="band"><div data-hf-id="hf-m9ai" id="band-name">MUTOON <i data-hf-id="hf-3liy">•</i> FIRST WALKER</div></div>
-      <div data-hf-id="hf-xfzw" id="frame"></div>
-      <div data-hf-id="hf-omfg" id="wipe"></div>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="15" data-width="1080" data-height="1920">
+      <div id="bg"></div>
+      <div id="blob1"></div>
+      <div id="blob2"></div>
+      <div id="card"><img id="photo" class="clip" src="assets/product.jpg" alt="Kasut Mutoon first walker pink dan beige"
+        data-start="0" data-duration="15" data-track-index="0" /></div>
 
-      <div data-hf-id="hf-ltz9" id="hook" data-composition-id="hook" data-composition-src="compositions/hook.html" data-start="0" data-duration="1.8" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:5"></div>
-      <div data-hf-id="hf-rwfq" id="points" data-composition-id="points" data-composition-src="compositions/points.html" data-start="1.8" data-duration="9.48" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:5"></div>
-      <div data-hf-id="hf-0ao0" id="endcard" data-composition-id="endcard" data-composition-src="compositions/endcard.html" data-start="11.28" data-duration="2.52" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:8"></div>
+      <div id="hook" data-composition-id="hook" data-composition-src="compositions/hook.html"
+        data-start="0" data-duration="2.6" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:5"></div>
+      <div id="feats" data-composition-id="feats" data-composition-src="compositions/feats.html"
+        data-start="2.6" data-duration="10.0" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:5"></div>
+      <div id="cta" data-composition-id="cta" data-composition-src="compositions/cta.html"
+        data-start="12.6" data-duration="2.4" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:5"></div>
 
-      <audio data-hf-id="hf-3m0l" id="music" class="clip" src="assets/source.mp4" data-start="0" data-duration="13.8" data-volume="0.55" data-fade-out="0.9" data-track-index="2"></audio>
-
-      <audio data-hf-id="hf-3s20" id="sfx-hit" class="clip" src="assets/sfx/impact-bass-1.mp3" data-start="0" data-duration="1.4" data-volume="0.9" data-track-index="3"></audio>
-      <audio data-hf-id="hf-nd3w" id="sfx-c1" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="1.77" data-duration="0.5" data-volume="0.75" data-track-index="3"></audio>
-      <audio data-hf-id="hf-x7qp" id="sfx-p1" class="clip" src="assets/sfx/pop.mp3" data-media-start="0.08" data-start="2.33" data-duration="0.6" data-volume="0.85" data-track-index="3"></audio>
-      <audio data-hf-id="hf-flsp" id="sfx-c2" class="clip" src="assets/sfx/whoosh.mp3" data-start="4.37" data-duration="0.5" data-volume="0.75" data-track-index="3"></audio>
-      <audio data-hf-id="hf-lh34" id="sfx-p2" class="clip" src="assets/sfx/pop.mp3" data-media-start="0.08" data-start="4.93" data-duration="0.6" data-volume="0.85" data-track-index="3"></audio>
-      <audio data-hf-id="hf-7jj5" id="sfx-c3" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="6.97" data-duration="0.5" data-volume="0.75" data-track-index="3"></audio>
-      <audio data-hf-id="hf-vryj" id="sfx-p3" class="clip" src="assets/sfx/click-soft.mp3" data-start="7.53" data-duration="0.37" data-volume="0.9" data-track-index="3"></audio>
-      <audio data-hf-id="hf-0bx4" id="sfx-c4" class="clip" src="assets/sfx/whoosh.mp3" data-start="8.45" data-duration="0.5" data-volume="0.75" data-track-index="3"></audio>
-      <audio data-hf-id="hf-qcnk" id="sfx-p4" class="clip" src="assets/sfx/pop.mp3" data-media-start="0.08" data-start="9.01" data-duration="0.6" data-volume="0.85" data-track-index="3"></audio>
-      <audio data-hf-id="hf-ketn" id="sfx-wipe" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="10.95" data-duration="0.5" data-volume="0.8" data-track-index="3"></audio>
-      <audio data-hf-id="hf-ph65" id="sfx-spk" class="clip" src="assets/sfx/sparkle.mp3" data-start="11.6" data-duration="1.4" data-volume="0.65" data-track-index="3"></audio>
-      <audio data-hf-id="hf-w3vl" id="sfx-ping" class="clip" src="assets/sfx/ping.mp3" data-media-start="0.29" data-start="12.15" data-duration="1.0" data-volume="0.85" data-track-index="4"></audio>
+      <audio id="sfx-hit"  class="clip" src="assets/sfx/impact-bass-1.mp3" data-start="0" data-duration="1.6" data-volume="0.9" data-track-index="3"></audio>
+      <audio id="sfx-pop0" class="clip" src="assets/sfx/pop.mp3" data-media-start="0.08" data-start="0.58" data-duration="0.6" data-volume="0.85" data-track-index="4"></audio>
+      <audio id="sfx-spk"  class="clip" src="assets/sfx/sparkle.mp3" data-start="2.63" data-duration="1.4" data-volume="0.65" data-track-index="3"></audio>
+      <audio id="sfx-w1"   class="clip" src="assets/sfx/whoosh.mp3" data-start="4.47" data-duration="0.5" data-volume="0.75" data-track-index="4"></audio>
+      <audio id="sfx-p1"   class="clip" src="assets/sfx/pop.mp3" data-media-start="0.08" data-start="5.03" data-duration="0.6" data-volume="0.85" data-track-index="3"></audio>
+      <audio id="sfx-w2"   class="clip" src="assets/sfx/whoosh-short.mp3" data-start="6.57" data-duration="0.5" data-volume="0.75" data-track-index="4"></audio>
+      <audio id="sfx-p2"   class="clip" src="assets/sfx/click-soft.mp3" data-start="7.13" data-duration="0.37" data-volume="0.9" data-track-index="3"></audio>
+      <audio id="sfx-w3"   class="clip" src="assets/sfx/whoosh.mp3" data-start="8.67" data-duration="0.5" data-volume="0.75" data-track-index="4"></audio>
+      <audio id="sfx-p3"   class="clip" src="assets/sfx/pop.mp3" data-media-start="0.08" data-start="9.23" data-duration="0.6" data-volume="0.85" data-track-index="3"></audio>
+      <audio id="sfx-w4"   class="clip" src="assets/sfx/whoosh-short.mp3" data-start="10.77" data-duration="0.5" data-volume="0.75" data-track-index="4"></audio>
+      <audio id="sfx-p4"   class="clip" src="assets/sfx/pop.mp3" data-media-start="0.08" data-start="11.33" data-duration="0.6" data-volume="0.85" data-track-index="3"></audio>
+      <audio id="sfx-w5"   class="clip" src="assets/sfx/whoosh.mp3" data-start="12.57" data-duration="0.5" data-volume="0.75" data-track-index="4"></audio>
+      <audio id="sfx-ping" class="clip" src="assets/sfx/ping.mp3" data-media-start="0.29" data-start="13.03" data-duration="1.0" data-volume="0.85" data-track-index="3"></audio>
     </div>
 
     <script>
       window.__timelines = window.__timelines || {};
       const tl = gsap.timeline({ paused: true });
-      // Camera: a different move on every shot
-      tl.set("#cam", { scale: 1.22, rotation: -2 }, 0);
-      tl.to("#cam", { scale: 1.08, rotation: 0, duration: 1.8, ease: "power2.out" }, 0);
-      tl.set("#cam", { scale: 1.05, x: 40 }, 1.8);
-      tl.to("#cam", { scale: 1.12, x: -20, duration: 2.6, ease: "none" }, 1.8);
-      tl.set("#cam", { scale: 1.18, x: 0 }, 4.4);
-      tl.to("#cam", { scale: 1.06, duration: 2.6, ease: "power1.out" }, 4.4);
-      tl.set("#cam", { scale: 1.1, rotation: 2 }, 7.0);
-      tl.to("#cam", { scale: 1.16, rotation: 0, duration: 1.48, ease: "none" }, 7.0);
-      tl.set("#cam", { scale: 1.04 }, 8.48);
-      tl.to("#cam", { scale: 1.12, duration: 2.8, ease: "none" }, 8.48);
-      // Pink wipe into the end card
-      tl.set("#wipe", { yPercent: 100 }, 0);
-      tl.to("#wipe", { yPercent: 0, duration: 0.3, ease: "power3.in" }, 10.98);
-      tl.set(["#band", "#frame"], { opacity: 1 }, 0);
-      tl.set(["#band", "#frame"], { opacity: 0 }, 11.28);
-      tl.to("#wipe", { yPercent: -100, duration: 0.35, ease: "power3.out" }, 11.28);
-      tl.set("#wipe", { opacity: 0 }, 11.64);
+      // Card entrance on the hook, then a camera that travels across the product photo
+      tl.set("#photo", { transformOrigin: "0 0", scale: 1, x: 0, y: 0 }, 0);
+      tl.set("#card", { scale: 0.62, y: 330, rotation: -6 }, 0);
+      tl.to("#card", { scale: 0.7, rotation: -3, duration: 2.4, ease: "none" }, 0);
+      tl.to("#card", { scale: 1, y: 0, rotation: 0, duration: 0.5, ease: "back.out(1.4)" }, 2.6);
+      tl.to("#photo", { scale: 1.06, duration: 1.3, ease: "none" }, 3.1);
+      // 1 mesh (pink shoe side)
+      tl.to("#photo", { scale: 2.4, x: -602, y: -380, duration: 0.55, ease: "power3.inOut" }, 4.45);
+      tl.to("#photo", { scale: 2.5, x: -646, y: -410, duration: 1.5, ease: "none" }, 5.0);
+      // 2 velcro
+      tl.to("#photo", { scale: 2.4, x: -886, y: -934, duration: 0.55, ease: "power3.inOut" }, 6.55);
+      tl.to("#photo", { scale: 2.5, x: -942, y: -988, duration: 1.5, ease: "none" }, 7.1);
+      // 3 toe
+      tl.to("#photo", { scale: 1.7, x: -252, y: -602, duration: 0.55, ease: "power3.inOut" }, 8.65);
+      tl.to("#photo", { scale: 1.8, x: -292, y: -688, duration: 1.5, ease: "none" }, 9.2);
+      // 4 colours: pink shoe, then pull back
+      tl.to("#photo", { scale: 1.8, x: -150, y: -309, duration: 0.55, ease: "power3.inOut" }, 10.75);
+      tl.to("#photo", { scale: 1, x: 0, y: 0, duration: 0.6, ease: "power2.inOut" }, 11.9);
+      // CTA: card lifts up to make room for the button
+      tl.to("#card", { scale: 0.86, y: -60, duration: 0.4, ease: "power3.out" }, 12.6);
       window.__timelines["main"] = tl;
     </script>
   </body>
