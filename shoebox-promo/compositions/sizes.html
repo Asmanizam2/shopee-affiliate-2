@@ -1,0 +1,29 @@
+<template>
+  <style>
+    #root{position:absolute;inset:0}
+    #sz-h{position:absolute;left:130px;width:780px;top:300px;text-align:center;color:#fff;font-weight:900;font-size:62px;line-height:1.06}
+    #sz-h em{font-style:normal;color:#FF7A1A}
+    #sz-img{position:absolute;left:230px;top:470px;width:580px;height:580px;border-radius:40px;object-fit:cover;border:8px solid #fff;box-shadow:0 26px 70px rgba(0,0,0,.55)}
+    .sz{position:absolute;top:1090px;width:160px;height:88px;border-radius:24px;background:#fff;color:#141414;font-weight:900;font-size:34px;display:flex;align-items:center;justify-content:center}
+    #sz1{left:140px} #sz2{left:315px} #sz3{left:490px;background:#C2410C;color:#fff} #sz4{left:665px}
+  </style>
+  <div id="root" data-composition-id="sizes" data-width="1080" data-height="1920">
+    <div id="sz-h">Pilih saiz ikut<br><em>ruang rumah anda</em></div>
+    <img id="sz-img" src="assets/img/size_2163.jpg" alt="Ukuran rak 140cm" />
+    <div id="sz1" class="sz">52.5cm</div>
+    <div id="sz2" class="sz">105cm</div>
+    <div id="sz3" class="sz">140cm</div>
+    <div id="sz4" class="sz">175cm</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#sz-img", { opacity: 0, y: 160 }, { opacity: 1, y: 0, duration: 0.3, ease: "back.out(1.6)" }, 0.0);
+    tl.fromTo("#sz-h", { opacity: 0, y: -40 }, { opacity: 1, y: 0, duration: 0.25, ease: "power3.out" }, 0.12);
+    tl.to("#sz-img", { scale: 1.04, duration: 1.9, ease: "none" }, 0.3);
+    ["#sz1", "#sz2", "#sz3", "#sz4"].forEach((s, i) => {
+      tl.fromTo(s, { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.2, ease: "back.out(2.2)" }, 0.45 + i * 0.21);
+    });
+    tl.to(["#sz-h", "#sz-img", ".sz"], { opacity: 0, x: -90, duration: 0.16, ease: "power2.in" }, 2.3);
+    window.__timelines["sizes"] = tl;
+  </script>
+</template>

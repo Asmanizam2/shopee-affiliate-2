@@ -1,0 +1,254 @@
+{
+  "version": 1,
+  "audio": "assets/bgm/lifehack-pop.mp3",
+  "beats": [
+    {
+      "time": 0.005,
+      "strength": 0.882
+    },
+    {
+      "time": 0.435,
+      "strength": 0.883
+    },
+    {
+      "time": 0.855,
+      "strength": 0.686
+    },
+    {
+      "time": 1.265,
+      "strength": 0.823
+    },
+    {
+      "time": 1.665,
+      "strength": 0.923
+    },
+    {
+      "time": 2.095,
+      "strength": 0.825
+    },
+    {
+      "time": 2.485,
+      "strength": 0.907
+    },
+    {
+      "time": 2.905,
+      "strength": 0.964
+    },
+    {
+      "time": 3.315,
+      "strength": 0.967
+    },
+    {
+      "time": 3.735,
+      "strength": 0.971
+    },
+    {
+      "time": 4.165,
+      "strength": 0.686
+    },
+    {
+      "time": 4.575,
+      "strength": 0.885
+    },
+    {
+      "time": 4.985,
+      "strength": 0.673
+    },
+    {
+      "time": 5.395,
+      "strength": 0.808
+    },
+    {
+      "time": 5.815,
+      "strength": 0.61
+    },
+    {
+      "time": 6.215,
+      "strength": 0.799
+    },
+    {
+      "time": 6.645,
+      "strength": 0.771
+    },
+    {
+      "time": 7.065,
+      "strength": 0.936
+    },
+    {
+      "time": 7.485,
+      "strength": 0.719
+    },
+    {
+      "time": 7.895,
+      "strength": 0.71
+    },
+    {
+      "time": 8.315,
+      "strength": 0.736
+    },
+    {
+      "time": 8.725,
+      "strength": 0.812
+    },
+    {
+      "time": 9.145,
+      "strength": 0.884
+    },
+    {
+      "time": 9.555,
+      "strength": 0.806
+    },
+    {
+      "time": 9.975,
+      "strength": 0.874
+    },
+    {
+      "time": 10.385,
+      "strength": 0.907
+    },
+    {
+      "time": 10.805,
+      "strength": 0.691
+    },
+    {
+      "time": 11.235,
+      "strength": 0.826
+    },
+    {
+      "time": 11.635,
+      "strength": 0.705
+    },
+    {
+      "time": 12.055,
+      "strength": 0.812
+    },
+    {
+      "time": 12.475,
+      "strength": 0.833
+    },
+    {
+      "time": 12.875,
+      "strength": 0.743
+    },
+    {
+      "time": 13.295,
+      "strength": 0.766
+    },
+    {
+      "time": 13.735,
+      "strength": 0.855
+    },
+    {
+      "time": 14.155,
+      "strength": 0.885
+    },
+    {
+      "time": 14.565,
+      "strength": 0.764
+    },
+    {
+      "time": 14.985,
+      "strength": 0.857
+    },
+    {
+      "time": 15.405,
+      "strength": 0.854
+    },
+    {
+      "time": 15.835,
+      "strength": 0.952
+    },
+    {
+      "time": 16.255,
+      "strength": 0.869
+    },
+    {
+      "time": 16.665,
+      "strength": 0.937
+    },
+    {
+      "time": 17.085,
+      "strength": 1
+    },
+    {
+      "time": 17.495,
+      "strength": 0.967
+    },
+    {
+      "time": 17.905,
+      "strength": 0.853
+    },
+    {
+      "time": 18.315,
+      "strength": 0.717
+    },
+    {
+      "time": 18.735,
+      "strength": 0.784
+    },
+    {
+      "time": 19.155,
+      "strength": 0.843
+    },
+    {
+      "time": 19.575,
+      "strength": 0.851
+    },
+    {
+      "time": 19.975,
+      "strength": 0.905
+    },
+    {
+      "time": 20.395,
+      "strength": 0.839
+    },
+    {
+      "time": 20.795,
+      "strength": 0.835
+    },
+    {
+      "time": 21.215,
+      "strength": 0.764
+    },
+    {
+      "time": 21.625,
+      "strength": 0.928
+    },
+    {
+      "time": 22.045,
+      "strength": 0.814
+    },
+    {
+      "time": 22.455,
+      "strength": 0.797
+    },
+    {
+      "time": 22.865,
+      "strength": 0.82
+    },
+    {
+      "time": 23.285,
+      "strength": 0.93
+    },
+    {
+      "time": 23.705,
+      "strength": 0.951
+    },
+    {
+      "time": 24.115,
+      "strength": 0.975
+    },
+    {
+      "time": 24.525,
+      "strength": 0.935
+    },
+    {
+      "time": 25.045,
+      "strength": 0.717
+    },
+    {
+      "time": 25.555,
+      "strength": 0.833
+    }
+  ]
+}

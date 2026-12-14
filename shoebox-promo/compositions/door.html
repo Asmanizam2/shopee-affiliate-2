@@ -1,0 +1,28 @@
+<template>
+  <style>
+    #root{position:absolute;inset:0}
+.h{position:absolute;left:130px;width:780px;top:300px;text-align:center;color:#fff;font-weight:900;font-size:64px;line-height:1.06}
+.h em{font-style:normal;color:#FF7A1A}
+.card{position:absolute;left:140px;top:470px;width:760px;height:500px;border-radius:40px;object-fit:cover;border:8px solid #fff;box-shadow:0 26px 70px rgba(0,0,0,.55)}
+.chip{position:absolute;left:140px;height:80px;border-radius:44px;display:flex;align-items:center;padding:0 34px;font-weight:800;font-size:36px;color:#141414;background:#fff}
+.chip b{color:#C2410C;margin-right:12px}
+
+    #door-c1{top:1010px} #door-c2{top:1110px}
+  </style>
+  <div id="root" data-composition-id="door" data-width="1080" data-height="1920">
+    <div id="door-h" class="h">Pintu akrilik <em>jernih</em><br>kasut nampak jelas</div>
+    <img id="door-img" class="card" src="assets/img/door.jpg" alt="Pintu akrilik jernih" />
+    <div id="door-c1" class="chip"><b>✓</b>Buka depan</div>
+    <div id="door-c2" class="chip"><b>✓</b>Ambil sekali tarik</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#door-img", { opacity: 0, y: 160, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.32, ease: "back.out(1.6)" }, 0.0);
+    tl.fromTo("#door-h", { opacity: 0, y: -40 }, { opacity: 1, y: 0, duration: 0.25, ease: "power3.out" }, 0.12);
+    tl.to("#door-img", { scale: 1.05, duration: 1.9, ease: "none" }, 0.32);
+    tl.fromTo("#door-c1", { opacity: 0, x: -120 }, { opacity: 1, x: 0, duration: 0.25, ease: "back.out(2)" }, 0.62);
+    tl.fromTo("#door-c2", { opacity: 0, x: -120 }, { opacity: 1, x: 0, duration: 0.25, ease: "back.out(2)" }, 1.04);
+    tl.to(["#door-h", "#door-img", "#door-c1", "#door-c2"], { opacity: 0, x: -90, duration: 0.16, ease: "power2.in" }, 2.28);
+    window.__timelines["door"] = tl;
+  </script>
+</template>

@@ -1,0 +1,25 @@
+<template>
+  <style>
+    #root{position:absolute;inset:0}
+    #rv-tag{position:absolute;left:320px;width:400px;top:300px;height:70px;border-radius:35px;background:#C2410C;color:#fff;font-weight:900;font-size:38px;display:flex;align-items:center;justify-content:center;letter-spacing:2px}
+    #rv-h{position:absolute;left:130px;width:780px;top:390px;text-align:center;color:#fff;font-weight:900;font-size:60px;line-height:1.05}
+    #rv-img{position:absolute;left:210px;top:520px;width:620px;height:620px;border-radius:40px;object-fit:cover;border:8px solid #fff;box-shadow:0 26px 70px rgba(0,0,0,.55)}
+    #rv-badge{position:absolute;left:660px;top:930px;width:230px;height:230px;border-radius:50%;background:#FFC21A;color:#141414;font-weight:900;font-size:36px;line-height:1.05;display:flex;align-items:center;justify-content:center;text-align:center;box-shadow:0 14px 40px rgba(0,0,0,.45)}
+  </style>
+  <div id="root" data-composition-id="reveal" data-width="1080" data-height="1920">
+    <div id="rv-tag">PENYELESAIAN</div>
+    <div id="rv-h">Rak Kasut Lipat Lutsinar</div>
+    <img id="rv-img" src="assets/img/tower.jpg" alt="Rak kasut lipat lutsinar" />
+    <div id="rv-badge">TAK PERLU<br>PASANG!</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#rv-img", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(1.7)" }, 0.0);
+    tl.fromTo("#rv-tag", { opacity: 0, y: -40 }, { opacity: 1, y: 0, duration: 0.22, ease: "power3.out" }, 0.1);
+    tl.fromTo("#rv-h", { opacity: 0, y: -30 }, { opacity: 1, y: 0, duration: 0.25, ease: "power3.out" }, 0.2);
+    tl.to("#rv-img", { scale: 1.04, duration: 1.9, ease: "none" }, 0.3);
+    tl.fromTo("#rv-badge", { opacity: 0, scale: 0, rotation: -30 }, { opacity: 1, scale: 1, rotation: -8, duration: 0.3, ease: "back.out(2.6)" }, 0.83);
+    tl.to(["#rv-tag", "#rv-h", "#rv-img", "#rv-badge"], { opacity: 0, x: -90, duration: 0.16, ease: "power2.in" }, 2.3);
+    window.__timelines["reveal"] = tl;
+  </script>
+</template>

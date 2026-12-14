@@ -1,0 +1,24 @@
+<template>
+  <style>
+    #root{position:absolute;inset:0}
+    #hk-shade{position:absolute;left:0;top:200px;width:1080px;height:1150px;background:linear-gradient(180deg,rgba(0,0,0,0) 0%,rgba(0,0,0,.5) 20%,rgba(0,0,0,.25) 50%,rgba(0,0,0,.55) 80%,rgba(0,0,0,0) 100%)}
+    #hk-q{position:absolute;left:120px;width:780px;top:320px;text-align:center;font-weight:900;font-size:78px;line-height:1.04;color:#fff;text-shadow:0 4px 18px rgba(0,0,0,.8)}
+    #hk-q span{background:#E8202A;padding:4px 22px;border-radius:14px;display:inline-block;margin-top:12px}
+    #hk-a{position:absolute;left:140px;width:700px;top:960px;text-align:center;font-weight:900;font-size:70px;line-height:1.05;color:#fff;text-shadow:0 4px 18px rgba(0,0,0,.9)}
+    #hk-a em{font-style:normal;color:#141414;background:#FFC21A;padding:6px 26px;border-radius:16px;display:inline-block;margin-top:14px;font-size:80px;text-shadow:none}
+  </style>
+  <div id="root" data-composition-id="hook" data-width="1080" data-height="1920">
+    <div id="hk-shade"></div>
+    <div id="hk-q">Kasut bersepah<br><span>depan pintu?</span></div>
+    <div id="hk-a">Susun macam<br><em>KEDAI KASUT!</em></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#hk-q", { opacity: 0, scale: 1.6 }, { opacity: 1, scale: 1, duration: 0.22, ease: "power4.out" }, 0.05);
+    tl.to("#hk-q", { x: -12, duration: 0.05, repeat: 5, yoyo: true, ease: "none" }, 0.3);
+    tl.fromTo("#hk-a", { opacity: 0, y: 120 }, { opacity: 1, y: 0, duration: 0.3, ease: "back.out(1.8)" }, 1.26);
+    tl.to("#hk-a", { scale: 1.06, duration: 0.2, yoyo: true, repeat: 1, ease: "power1.inOut" }, 1.67);
+    tl.to(["#hk-q", "#hk-a"], { opacity: 0, y: -60, duration: 0.18, ease: "power2.in" }, 3.1);
+    window.__timelines["hook"] = tl;
+  </script>
+</template>
